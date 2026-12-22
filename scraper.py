@@ -5,22 +5,26 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
-from urllib.parse import urlparse
 
 import requests
+from html import unescape
 
 # ==========================================
 # CONFIGURATION
 # ==========================================
 
-MERCHANT_CODE = os.getenv("LIGHTSPEED_MERCHANT_CODE", "FZGOMZJW")
-LOCATION_CODE = os.getenv("LIGHTSPEED_LOCATION_CODE", "C-ordering")
+MERCHANT_CODE = os.getenv(
+    "LIGHTSPEED_MERCHANT_CODE", "FZGOMZJW"
+)
+
+LOCATION_CODE = os.getenv(
+    "LIGHTSPEED_LOCATION_CODE", "C-ordering"
+)
 
 BASE_URL = "https://mylightspeed.app/api/oa/pos/v1/menu"
 SESSION_URL = "https://mylightspeed.app/api/oa/initialize-session"
 
-PAGE_SIZE = 99
-OUTPUT_FILE = "menu.json"
+OUTPUT_FILE = "menu_nl.json"
 
 session = requests.Session()
 
@@ -63,7 +67,11 @@ def get_json(url, params=None):
 def initialize_session():
     print("\nInitializing Lightspeed session...")
 
-    url = f"{SESSION_URL}?merchantCode={MERCHANT_CODE}&location={LOCATION_CODE}"
+    url = (
+        f"{SESSION_URL}"
+        f"?merchantCode={MERCHANT_CODE}"
+        f"&location={LOCATION_CODE}"
+    )
 
     data = get_json(url)
 
@@ -74,8 +82,15 @@ def initialize_session():
             "Lightspeed did not return a valid merchant session."
         )
 
-    print("Restaurant:", data.get("merchantConfig", {}).get("businessName"))
-    print("Merchant ID:", session_data.get("merchantId"))
+    print(
+        "Restaurant:",
+        data.get("merchantConfig", {}).get("businessName")
+    )
+
+    print(
+        "Merchant ID:",
+        session_data.get("merchantId")
+    )
 
     return data
 
@@ -118,33 +133,49 @@ def clean_html(value):
     if not value:
         return ""
 
-    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
-    value = re.sub(r"</p\s*>", "\n", value, flags=re.I)
-    value = re.sub(r"<[^>]+>", "", value)
+    value = re.sub(
+        r"<br\s*/?>",
+        "\n",
+        value,
+        flags=re.I
+    )
 
-    replacements = {
-        "&nbsp;": " ",
-        "&amp;": "&",
-        "&quot;": '"',
-        "&lt;": "<",
-        "&gt;": ">",
-        "&#39;": "'",
-    }
+    value = re.sub(
+        r"</p\s*>",
+        "\n",
+        value,
+        flags=re.I
+    )
 
-    for old, new in replacements.items():
-        value = value.replace(old, new)
+    value = re.sub(
+        r"<[^>]+>",
+        "",
+        value
+    )
 
-    return re.sub(r"\s+", " ", value).strip()
+    value = unescape(value)
+
+    return re.sub(
+        r"\s+",
+        " ",
+        value
+    ).strip()
 
 
 def get_localized_text(texts):
     if not isinstance(texts, list):
-        return {"name": "", "description": ""}
+        return {
+            "name": "",
+            "description": ""
+        }
 
     # Dutch first, English as fallback
     for language in ("nl", "en"):
+
         for text_item in texts:
+
             if text_item.get("locale") == language:
+
                 name = (
                     text_item.get("friendlyDisplayName")
                     or ""
@@ -160,7 +191,10 @@ def get_localized_text(texts):
                         "description": description
                     }
 
-    return {"name": "", "description": ""}
+    return {
+        "name": "",
+        "description": ""
+    }
 
 
 # ==========================================
@@ -168,42 +202,62 @@ def get_localized_text(texts):
 # ==========================================
 
 def normalize_item(item):
-    localized = get_localized_text(item.get("texts", []))
 
-    name = localized["name"] or item.get("name", "")
+    localized = get_localized_text(
+        item.get("texts", [])
+    )
+
+    name = (
+        localized["name"]
+        or item.get("name", "")
+    )
 
     return {
-        "id": item.get("id"),
-        "name": name,
-        "internal_name": item.get("name"),
-        "description": localized["description"],
         "sku": item.get("sku"),
+
+        "name": name,
+
+        "description": localized["description"],
+
         "price": (
             item.get("unitPriceCents", 0) / 100
             if item.get("unitPriceCents") is not None
             else None
         ),
-        "currency": "EUR",
-        "allergens": item.get("allergenCodes", []),
-        "contains_alcohol": item.get("containsAlcohol"),
-        "alcohol_percentage": item.get("alcoholPercentage"),
-        "image": (
-            item.get("rawImageUrl")
-            or item.get("squareImageUrl")
-            or item.get("previewImageUrl")
+
+        "allergens": item.get(
+            "allergenCodes", []
         ),
+
+        "unknown_allergens": item.get(
+            "unknown_allergens", []
+        ),
+
+        "contains_alcohol": item.get(
+            "containsAlcohol"
+        ),
+
+        "alcohol_percentage": item.get(
+            "alcoholPercentage"
+        )
     }
 
 
 # ==========================================
-# FETCH ALL CATEGORY ITEMS
+# FETCH CATEGORY ITEMS
 # ==========================================
 
 def get_category_items(category):
-    category_id = category["id"]
-    category_name = category.get("name", "Unknown")
 
-    expected = category.get("itemsCount", 0)
+    category_id = category["id"]
+
+    category_name = category.get(
+        "name", "Unknown"
+    )
+
+    expected = category.get(
+        "itemsCount", 0
+    )
 
     print(
         f"\nFetching {category_name} "
@@ -211,9 +265,11 @@ def get_category_items(category):
     )
 
     all_items = []
+
     page = 0
 
     while True:
+
         url = (
             f"{BASE_URL}/categories/"
             f"{category_id}/items"
@@ -236,7 +292,10 @@ def get_category_items(category):
 
         all_items.extend(items)
 
-        metadata = response.get("metadata", {})
+        metadata = response.get(
+            "metadata", {}
+        )
+
         next_page = metadata.get("next")
 
         print(
@@ -250,7 +309,6 @@ def get_category_items(category):
 
         page += 1
 
-        # Avoid unnecessary rapid requests
         time.sleep(0.2)
 
     normalized = [
@@ -274,6 +332,7 @@ def get_category_items(category):
 # ==========================================
 
 def main():
+
     print("=" * 50)
     print("LIGHTSPEED MENU SYNCHRONIZATION")
     print("=" * 50)
@@ -283,8 +342,9 @@ def main():
     categories = get_categories()
 
     menu = {
-        "restaurant": MERCHANT_CODE,
-        "location": LOCATION_CODE,
+        "restaurant": "Restaurant Da Gabriële",
+        "currency": "EUR",
+        "language": "nl",
         "last_updated": datetime.now(
             timezone.utc
         ).isoformat(),
@@ -295,20 +355,25 @@ def main():
     failed_categories = []
 
     for category in categories:
+
         try:
+
             items = get_category_items(category)
 
-            menu["categories"].append({
+            converted_category = {
                 "id": category["id"],
-                "name": category.get("name"),
-                "expected_items": category.get("itemsCount"),
-                "actual_items": len(items),
+                "name": category.get("name", ""),
                 "items": items
-            })
+            }
+
+            menu["categories"].append(
+                converted_category
+            )
 
             total_items += len(items)
 
         except Exception as error:
+
             print(
                 f"ERROR in category "
                 f"{category.get('name')}: {error}"
@@ -318,11 +383,19 @@ def main():
                 category.get("name")
             )
 
+    # Do not overwrite the existing menu
+    # when one or more categories failed.
+    if failed_categories:
+        print("\nWARNING: Synchronization incomplete.")
+        print("Failed categories:", failed_categories)
+        sys.exit(1)
+
     with open(
         OUTPUT_FILE,
         "w",
         encoding="utf-8"
     ) as file:
+
         json.dump(
             menu,
             file,
@@ -336,20 +409,17 @@ def main():
 
     print("Categories:", len(categories))
     print("Total items:", total_items)
-    print("Failed categories:", failed_categories)
     print("Output:", OUTPUT_FILE)
-
-    if failed_categories:
-        print("\nWARNING: Synchronization incomplete.")
-        sys.exit(1)
 
     print("\nSynchronization completed!")
 
 
 if __name__ == "__main__":
+
     try:
         main()
 
     except Exception as error:
+
         print("\nFATAL ERROR:", error)
         sys.exit(1)
