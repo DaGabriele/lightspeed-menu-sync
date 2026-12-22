@@ -1,0 +1,33 @@
+
+name: Inspect Lightspeed Menu
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Inspect menu
+        run: python inspect_page.py
+
+      - name: Upload inspection files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lightspeed-menu-inspection
+          path: output/
