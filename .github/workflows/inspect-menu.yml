@@ -1,33 +1,36 @@
-
 name: Inspect Lightspeed Menu
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
 
 jobs:
-  inspect:
+  scrape:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Install Playwright
+      - name: Install dependencies
         run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Capture menu data
+      - name: Run scraper
         run: python scraper.py
 
-      - name: Upload inspection files
+      - name: Upload menu JSON
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lightspeed-menu-inspection
-          path: output/
+          name: lightspeed-menu
+          path: menu.json
+          if-no-files-found: warn
+          retention-days: 30
