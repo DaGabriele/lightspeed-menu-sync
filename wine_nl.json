@@ -2,131 +2,416 @@
   "restaurant": "Restaurant Da Gabriële",
   "currency": "EUR",
   "language": "nl",
-  "last_updated": "2026-12-22T14:57:18.446126+00:00",
+  "last_updated": "2026-12-22T16:00:52.483616+00:00",
   "categories": [
     {
-      "id": 1149118500050420,
-      "name": "Desserts",
+      "id": 1149118500050565,
+      "name": "Vini al Calice | Wijnen per glas",
       "items": [
         {
-          "sku": "DS10",
-          "name": "Formaggi",
-          "description": "4 Italiaanse kazen - Noten - Crackers",
-          "price": 13.5,
-          "allergens": [
-            "milk",
-            "walnuts",
-            "cereals",
-            "soybeans"
-          ],
+          "sku": "772",
+          "name": "Gl. Prosecco Ca'del Bosco",
+          "description": "",
+          "price": 11.0,
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "DS7",
-          "name": "Gelato Bambino",
+          "sku": "775",
+          "name": "Gl. Prosecco Rosé Ca'del Bosco",
+          "description": "",
+          "price": 12.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DH10",
+          "name": "Gl. Prosecco 0.0%",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "820",
+          "name": "Gl. Sauvignon Blanc Sanct Valentin",
+          "description": "",
+          "price": 9.95,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "778",
+          "name": "Gl. Pinot Grigio Bolla",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "718",
+          "name": "Gl. Lambrusco Bianco Cavicchiolo",
           "description": "",
           "price": 8.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "DS1",
-          "name": "Grand Dessert - 5 -",
+          "sku": "714",
+          "name": "Gl. Gewürztraminer Bianco Franc Lizêr 0.0",
           "description": "",
-          "price": 17.5,
-          "allergens": [
-            "nuts",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS2",
-          "name": "Happy Raw Cakes",
-          "description": "Veganistische, lactose- en glutenvrije cake met Tiramisu smaak",
           "price": 9.0,
-          "allergens": [
-            "nuts"
-          ],
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "DS9",
-          "name": "Scroppino",
-          "description": "Fris drankje op basis van prosecco - wodka - citroen-ijs",
-          "price": 9.5,
-          "allergens": [
-            "milk"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 10
-        },
-        {
-          "sku": "DS5",
-          "name": "Tartufo Classico Nero",
-          "description": "Truffel van chocolade en vanille-ijs met vanille-saus",
-          "price": 11.0,
-          "allergens": [
-            "eggs",
-            "nuts",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
+          "sku": "777",
+          "name": "Gl. Chiaretto di Bardolino Bolla Rosé",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "DS6",
-          "name": "Tiramisu della Casa",
-          "description": "huisgemaakte authentieke tiramisu",
-          "price": 11.5,
-          "allergens": [
-            "eggs",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        },
-        {
-          "sku": "794",
-          "name": "Dolce della Casa",
-          "description": "Mousse van peer en kaneel - kaneel roomijs",
-          "price": 11.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
+          "sku": "776",
+          "name": "Gl. Merlot Bolla",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "795",
-          "name": "Cannoli",
-          "description": "zoete cannoli gevuld met ricotta en pistache",
-          "price": 11.5,
-          "allergens": [
-            "pistachios",
-            "milk",
-            "cereals"
-          ],
+          "sku": "DH8",
+          "name": "Gl. Primitivo Preciso",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "716",
+          "name": "Gl. Merlot Franc Lizêr 0.0",
+          "description": "",
+          "price": 9.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        }
+      ]
+    },
+    {
+      "id": 1149118500050786,
+      "name": "Vini Bianchi | Witte wijnen per fles",
+      "items": [
+        {
+          "sku": "724",
+          "name": "Fl. Prosecco Cuvée Ca'del Bosco",
+          "description": "",
+          "price": 75.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "774",
+          "name": "Fl. Prosecco Cuvée Rosé Ca'del Bosco",
+          "description": "",
+          "price": 85.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "537",
+          "name": "Fl. Prosecco 0.0%",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "821",
+          "name": "Fl. Sauvignon Blanc sanct valentin",
+          "description": "",
+          "price": 47.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "726",
+          "name": "Fl. Pinot Grigio della Venezie Bolla",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "719",
+          "name": "Fl. Lambrusco Bianco Cavicchioli",
+          "description": "",
+          "price": 32.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "723",
+          "name": "Fl. Traminer Bianco Franc Linêr 0.0",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "728",
+          "name": "Fl. Chiaretto di Bardoino Bolla",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "779",
+          "name": "Fl. Piano Maltese Bianco Terre Siciliane Rapitalà",
+          "description": "",
+          "price": 38.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "727",
+          "name": "Fl. Tufaie Soave Bolla",
+          "description": "",
+          "price": 39.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "730",
+          "name": "Fl. Chardonnay Conte Hugues Terre Siciliane Rapitalà",
+          "description": "",
+          "price": 55.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "731",
+          "name": "Fl. Era Ora Langhe Bianco Borgogno",
+          "description": "",
+          "price": 57.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "119",
+          "name": "Fl. Moscato d'Asti / 200ml",
+          "description": "",
+          "price": 12.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        }
+      ]
+    },
+    {
+      "id": 1149118500050787,
+      "name": "Vini Rosso | Rode wijnen per fles",
+      "items": [
+        {
+          "sku": "780",
+          "name": "Fl. Merlot delle Venezie Bolla",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "693",
+          "name": "Fl. Primitivo Appassiment IGP",
+          "description": "",
+          "price": 38.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "733",
+          "name": "Fl. Merlot Franc Lizêr 0.0",
+          "description": "",
+          "price": 37.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "781",
+          "name": "Fl. Bardolino Bolla",
+          "description": "",
+          "price": 37.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "737",
+          "name": "Fl. \"Le Poiane\" Valpolicella Ripasso Bolla",
+          "description": "",
+          "price": 59.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "738",
+          "name": "Fl. \"Le Origini\" Amarone della Valpolicella Bolla",
+          "description": "",
+          "price": 89.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "739",
+          "name": "Fl. Barolo Borgogno",
+          "description": "",
+          "price": 98.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "740",
+          "name": "Fl. Barolo Fossati Borgogno",
+          "description": "",
+          "price": 115.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        }
+      ]
+    },
+    {
+      "id": 1149118500050567,
+      "name": "Selezione Exclusiva | Exclusive wijnen per fles",
+      "items": [
+        {
+          "sku": "784",
+          "name": "Fl. Corte Del Lupo Curtefranca Bianco Ca'del Bosco",
+          "description": "",
+          "price": 65.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "785",
+          "name": "Fl. Derthona Bianco Borgogno",
+          "description": "",
+          "price": 85.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "786",
+          "name": "Fl. Sasso SOF Rosato Bibonda Tenuta di Biserno",
+          "description": "",
+          "price": 70.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "783",
+          "name": "Fl. Galatrona Rosso Petrolo",
+          "description": "",
+          "price": 125.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "782",
+          "name": "Fl. Brunello di Montalcino Rosso Giodo",
+          "description": "",
+          "price": 150.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "829",
+          "name": "Occhione Bibbona 2025 Magnum",
+          "description": "",
+          "price": 179.5,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "828",
+          "name": "Il Pino Biserno 2022 Magnum",
+          "description": "",
+          "price": 189.5,
+          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
