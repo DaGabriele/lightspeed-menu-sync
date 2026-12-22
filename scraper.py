@@ -1,176 +1,355 @@
 
 import json
 import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+
 import requests
 
-from datetime import datetime, timezone
+# ==========================================
+# CONFIGURATION
+# ==========================================
 
-# --------------------------------------------------
-# CONFIGURATIE
-# --------------------------------------------------
-
-MENU_CODE = "FZGOMZJW"
-
-MENU_URL = (
-    f"https://mylightspeed.app/{MENU_CODE}/C-ordering/menu"
-)
+MERCHANT_CODE = os.getenv("LIGHTSPEED_MERCHANT_CODE", "FZGOMZJW")
+LOCATION_CODE = os.getenv("LIGHTSPEED_LOCATION_CODE", "C-ordering")
 
 BASE_URL = "https://mylightspeed.app/api/oa/pos/v1/menu"
+SESSION_URL = "https://mylightspeed.app/api/oa/initialize-session"
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json",
-    "Referer": MENU_URL,
-}
-
-OUTPUT_FILE = "data/menu.json"
-
-
-# --------------------------------------------------
-# HTTP REQUESTS
-# --------------------------------------------------
+PAGE_SIZE = 99
+OUTPUT_FILE = "menu.json"
 
 session = requests.Session()
-session.headers.update(HEADERS)
+
+session.headers.update({
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Referer": (
+        f"https://mylightspeed.app/"
+        f"{MERCHANT_CODE}/{LOCATION_CODE}/menu"
+    ),
+    "Origin": "https://mylightspeed.app",
+})
 
 
-def get_json(url):
-    response = session.get(url, timeout=30)
+# ==========================================
+# HTTP HELPERS
+# ==========================================
+
+def get_json(url, params=None):
+    response = session.get(
+        url,
+        params=params,
+        timeout=30
+    )
+
+    print(f"GET {response.status_code}: {response.url}")
+
     response.raise_for_status()
+
     return response.json()
 
 
-# --------------------------------------------------
-# MENU VERWERKEN
-# --------------------------------------------------
+# ==========================================
+# SESSION INITIALIZATION
+# ==========================================
 
-def get_dutch_text(item):
-    texts = item.get("texts", [])
+def initialize_session():
+    print("\nInitializing Lightspeed session...")
 
-    for text in texts:
-        if text.get("locale") == "nl":
-            return {
-                "name": (
-                    text.get("friendlyDisplayName")
-                    or item.get("name", "")
-                ),
-                "description": text.get("description", "")
-            }
+    url = f"{SESSION_URL}?merchantCode={MERCHANT_CODE}&location={LOCATION_CODE}"
 
-    return {
-        "name": item.get("name", ""),
-        "description": ""
+    data = get_json(url)
+
+    session_data = data.get("session", {})
+
+    if not session_data.get("merchantId"):
+        raise RuntimeError(
+            "Lightspeed did not return a valid merchant session."
+        )
+
+    print("Restaurant:", data.get("merchantConfig", {}).get("businessName"))
+    print("Merchant ID:", session_data.get("merchantId"))
+
+    return data
+
+
+# ==========================================
+# CATEGORY EXTRACTION
+# ==========================================
+
+def get_categories():
+    print("\nFetching categories...")
+
+    data = get_json(f"{BASE_URL}/categories")
+
+    if not isinstance(data, list):
+        raise RuntimeError(
+            "Unexpected categories response format."
+        )
+
+    categories = [
+        category for category in data
+        if category.get("id") is not None
+    ]
+
+    print(f"Found {len(categories)} categories.")
+
+    for category in categories:
+        print(
+            f"  {category.get('name')}: "
+            f"{category.get('itemsCount')} items"
+        )
+
+    return categories
+
+
+# ==========================================
+# TEXT EXTRACTION
+# ==========================================
+
+def clean_html(value):
+    if not value:
+        return ""
+
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"</p\s*>", "\n", value, flags=re.I)
+    value = re.sub(r"<[^>]+>", "", value)
+
+    replacements = {
+        "&nbsp;": " ",
+        "&amp;": "&",
+        "&quot;": '"',
+        "&lt;": "<",
+        "&gt;": ">",
+        "&#39;": "'",
     }
 
+    for old, new in replacements.items():
+        value = value.replace(old, new)
 
-def process_item(item):
-    dutch = get_dutch_text(item)
+    return re.sub(r"\s+", " ", value).strip()
 
-    price_cents = item.get("unitPriceCents")
+
+def get_localized_text(texts):
+    if not isinstance(texts, list):
+        return {"name": "", "description": ""}
+
+    # Dutch first, English as fallback
+    for language in ("nl", "en"):
+        for text_item in texts:
+            if text_item.get("locale") == language:
+                name = (
+                    text_item.get("friendlyDisplayName")
+                    or ""
+                )
+
+                description = clean_html(
+                    text_item.get("description", "")
+                )
+
+                if name or description:
+                    return {
+                        "name": name.strip(),
+                        "description": description
+                    }
+
+    return {"name": "", "description": ""}
+
+
+# ==========================================
+# ITEM EXTRACTION
+# ==========================================
+
+def normalize_item(item):
+    localized = get_localized_text(item.get("texts", []))
+
+    name = localized["name"] or item.get("name", "")
 
     return {
-        "name": dutch["name"],
-        "description": dutch["description"],
-        "price_cents": price_cents,
+        "id": item.get("id"),
+        "name": name,
+        "internal_name": item.get("name"),
+        "description": localized["description"],
+        "sku": item.get("sku"),
         "price": (
-            round(price_cents / 100, 2)
-            if price_cents is not None
+            item.get("unitPriceCents", 0) / 100
+            if item.get("unitPriceCents") is not None
             else None
         ),
-        "sku": item.get("sku"),
+        "currency": "EUR",
         "allergens": item.get("allergenCodes", []),
         "contains_alcohol": item.get("containsAlcohol"),
         "alcohol_percentage": item.get("alcoholPercentage"),
         "image": (
-            item.get("squareImageUrl")
-            or item.get("rawImageUrl")
+            item.get("rawImageUrl")
+            or item.get("squareImageUrl")
             or item.get("previewImageUrl")
         ),
     }
 
 
-# --------------------------------------------------
-# SYNCHRONISATIE
-# --------------------------------------------------
+# ==========================================
+# FETCH ALL CATEGORY ITEMS
+# ==========================================
+
+def get_category_items(category):
+    category_id = category["id"]
+    category_name = category.get("name", "Unknown")
+
+    expected = category.get("itemsCount", 0)
+
+    print(
+        f"\nFetching {category_name} "
+        f"(expected: {expected})"
+    )
+
+    all_items = []
+    page = 0
+
+    while True:
+        url = (
+            f"{BASE_URL}/categories/"
+            f"{category_id}/items"
+        )
+
+        response = get_json(
+            url,
+            params={"page": page}
+        )
+
+        items = response.get("data", [])
+
+        if not isinstance(items, list):
+            raise RuntimeError(
+                f"Invalid item data for {category_name}"
+            )
+
+        if not items:
+            break
+
+        all_items.extend(items)
+
+        metadata = response.get("metadata", {})
+        next_page = metadata.get("next")
+
+        print(
+            f"  Page {page}: "
+            f"{len(items)} items "
+            f"(total: {len(all_items)})"
+        )
+
+        if next_page is None:
+            break
+
+        page += 1
+
+        # Avoid unnecessary rapid requests
+        time.sleep(0.2)
+
+    normalized = [
+        normalize_item(item)
+        for item in all_items
+        if item.get("type") == "menuItem"
+    ]
+
+    if len(all_items) != expected:
+        print(
+            f"WARNING: {category_name}: "
+            f"expected {expected}, "
+            f"received {len(all_items)}"
+        )
+
+    return normalized
+
+
+# ==========================================
+# MAIN
+# ==========================================
 
 def main():
+    print("=" * 50)
+    print("LIGHTSPEED MENU SYNCHRONIZATION")
+    print("=" * 50)
 
-    print("Starting Lightspeed menu synchronization...")
+    initialize_session()
 
-    # Haal categorieën op van jouw menu
-    categories = get_json(f"{BASE_URL}/categories")
-
-    if not isinstance(categories, list) or not categories:
-        raise ValueError("No categories returned by Lightspeed")
-
-    print(f"Found {len(categories)} categories")
+    categories = get_categories()
 
     menu = {
-        "menu_code": MENU_CODE,
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "restaurant": MERCHANT_CODE,
+        "location": LOCATION_CODE,
+        "last_updated": datetime.now(
+            timezone.utc
+        ).isoformat(),
         "categories": []
     }
 
     total_items = 0
+    failed_categories = []
 
     for category in categories:
+        try:
+            items = get_category_items(category)
 
-        category_id = category["id"]
-        category_name = category["name"].strip()
-        expected_count = category.get("itemsCount")
+            menu["categories"].append({
+                "id": category["id"],
+                "name": category.get("name"),
+                "expected_items": category.get("itemsCount"),
+                "actual_items": len(items),
+                "items": items
+            })
 
-        print(f"Fetching: {category_name}")
+            total_items += len(items)
 
-        url = (
-            f"{BASE_URL}/categories/"
-            f"{category_id}/items?page=0"
+        except Exception as error:
+            print(
+                f"ERROR in category "
+                f"{category.get('name')}: {error}"
+            )
+
+            failed_categories.append(
+                category.get("name")
+            )
+
+    with open(
+        OUTPUT_FILE,
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            menu,
+            file,
+            ensure_ascii=False,
+            indent=2
         )
 
-        raw_items = get_json(url)
+    print("\n" + "=" * 50)
+    print("SYNCHRONIZATION RESULTS")
+    print("=" * 50)
 
-        if not isinstance(raw_items, list):
-            raise ValueError(
-                f"Unexpected response for {category_name}"
-            )
+    print("Categories:", len(categories))
+    print("Total items:", total_items)
+    print("Failed categories:", failed_categories)
+    print("Output:", OUTPUT_FILE)
 
-        if expected_count is not None and len(raw_items) != expected_count:
-            raise ValueError(
-                f"{category_name}: expected {expected_count} items, "
-                f"received {len(raw_items)}"
-            )
+    if failed_categories:
+        print("\nWARNING: Synchronization incomplete.")
+        sys.exit(1)
 
-        items = [
-            process_item(item)
-            for item in raw_items
-        ]
-
-        menu["categories"].append({
-            "id": category_id,
-            "name": category_name,
-            "items_count": len(items),
-            "items": items
-        })
-
-        total_items += len(items)
-
-        print(f"  {len(items)} items received")
-
-    # Alleen opslaan als alles succesvol is opgehaald
-    os.makedirs("data", exist_ok=True)
-
-    temporary_file = OUTPUT_FILE + ".tmp"
-
-    with open(temporary_file, "w", encoding="utf-8") as file:
-        json.dump(menu, file, ensure_ascii=False, indent=2)
-
-    os.replace(temporary_file, OUTPUT_FILE)
-
-    print("--------------------------------")
-    print("Synchronization successful!")
-    print(f"Categories: {len(categories)}")
-    print(f"Total items: {total_items}")
-    print(f"Saved to: {OUTPUT_FILE}")
+    print("\nSynchronization completed!")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+
+    except Exception as error:
+        print("\nFATAL ERROR:", error)
+        sys.exit(1)
