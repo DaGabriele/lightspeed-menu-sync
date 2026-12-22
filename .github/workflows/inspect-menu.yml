@@ -22,7 +22,7 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
 
-      - name: Inspect menu
+      - name: Capture menu data
         run: python inspect_page.py
 
       - name: Upload inspection files
