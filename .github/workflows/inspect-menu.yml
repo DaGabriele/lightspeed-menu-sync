@@ -23,7 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Capture menu data
-        run: python inspect_page.py
+        run: python python scraper.py
 
       - name: Upload inspection files
         if: always()
