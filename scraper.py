@@ -4,49 +4,83 @@ import os
 import re
 import sys
 import time
+import tempfile
 from datetime import datetime, timezone
+from html import unescape
 
 import requests
-from html import unescape
+
 
 # ==========================================
 # CONFIGURATION
 # ==========================================
-
-MERCHANT_CODE = os.getenv(
-    "LIGHTSPEED_MERCHANT_CODE", "FNBVHVLC"
-)
 
 LOCATION_CODE = os.getenv(
     "LIGHTSPEED_LOCATION_CODE", "C-ordering"
 )
 
 BASE_URL = "https://mylightspeed.app/api/oa/pos/v1/menu"
+
 SESSION_URL = "https://mylightspeed.app/api/oa/initialize-session"
 
-OUTPUT_FILE = "menu_nl.json"
+RESTAURANT_NAME = "Restaurant Da Gabriële"
 
-session = requests.Session()
+# Each merchant gets its own JSON output file.
 
-session.headers.update({
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
-    "Referer": (
-        f"https://mylightspeed.app/"
-        f"{MERCHANT_CODE}/{LOCATION_CODE}/menu"
-    ),
-    "Origin": "https://mylightspeed.app",
-})
+MERCHANTS = [
+    {
+        "name": "Main menu",
+        "code": "FNBVHVLC",
+        "output": "menu_nl.json"
+    },
+    {
+        "name": "Desserts",
+        "code": "CWPSFSGJ",
+        "output": "desserts_nl.json"
+    },
+    {
+        "name": "Groups",
+        "code": "BKSVBKPO",
+        "output": "groups_nl.json"
+    },
+    {
+        "name": "Wine",
+        "code": "WQJPHGTU",
+        "output": "wine_nl.json"
+    }
+]
+
+
+# ==========================================
+# HTTP SESSION
+# ==========================================
+
+def create_session(merchant_code):
+
+    session = requests.Session()
+
+    session.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Referer": (
+            f"https://mylightspeed.app/"
+            f"{merchant_code}/{LOCATION_CODE}/menu"
+        ),
+        "Origin": "https://mylightspeed.app",
+    })
+
+    return session
 
 
 # ==========================================
 # HTTP HELPERS
 # ==========================================
 
-def get_json(url, params=None):
+def get_json(session, url, params=None):
+
     response = session.get(
         url,
         params=params,
@@ -64,20 +98,25 @@ def get_json(url, params=None):
 # SESSION INITIALIZATION
 # ==========================================
 
-def initialize_session():
+def initialize_session(session, merchant_code):
+
     print("\nInitializing Lightspeed session...")
 
-    url = (
-        f"{SESSION_URL}"
-        f"?merchantCode={MERCHANT_CODE}"
-        f"&location={LOCATION_CODE}"
-    )
+    url = f"{SESSION_URL}"
 
-    data = get_json(url)
+    data = get_json(
+        session,
+        url,
+        params={
+            "merchantCode": merchant_code,
+            "location": LOCATION_CODE
+        }
+    )
 
     session_data = data.get("session", {})
 
     if not session_data.get("merchantId"):
+
         raise RuntimeError(
             "Lightspeed did not return a valid merchant session."
         )
@@ -99,12 +138,17 @@ def initialize_session():
 # CATEGORY EXTRACTION
 # ==========================================
 
-def get_categories():
+def get_categories(session):
+
     print("\nFetching categories...")
 
-    data = get_json(f"{BASE_URL}/categories")
+    data = get_json(
+        session,
+        f"{BASE_URL}/categories"
+    )
 
     if not isinstance(data, list):
+
         raise RuntimeError(
             "Unexpected categories response format."
         )
@@ -117,6 +161,7 @@ def get_categories():
     print(f"Found {len(categories)} categories.")
 
     for category in categories:
+
         print(
             f"  {category.get('name')}: "
             f"{category.get('itemsCount')} items"
@@ -130,6 +175,7 @@ def get_categories():
 # ==========================================
 
 def clean_html(value):
+
     if not value:
         return ""
 
@@ -163,13 +209,16 @@ def clean_html(value):
 
 
 def get_localized_text(texts):
+
     if not isinstance(texts, list):
+
         return {
             "name": "",
             "description": ""
         }
 
-    # Dutch first, English as fallback
+    # Dutch first, English as fallback.
+
     for language in ("nl", "en"):
 
         for text_item in texts:
@@ -186,6 +235,7 @@ def get_localized_text(texts):
                 )
 
                 if name or description:
+
                     return {
                         "name": name.strip(),
                         "description": description
@@ -247,7 +297,7 @@ def normalize_item(item):
 # FETCH CATEGORY ITEMS
 # ==========================================
 
-def get_category_items(category):
+def get_category_items(session, category):
 
     category_id = category["id"]
 
@@ -255,9 +305,7 @@ def get_category_items(category):
         "name", "Unknown"
     )
 
-    expected = category.get(
-        "itemsCount", 0
-    )
+    expected = category.get("itemsCount")
 
     print(
         f"\nFetching {category_name} "
@@ -276,6 +324,7 @@ def get_category_items(category):
         )
 
         response = get_json(
+            session,
             url,
             params={"page": page}
         )
@@ -283,6 +332,7 @@ def get_category_items(category):
         items = response.get("data", [])
 
         if not isinstance(items, list):
+
             raise RuntimeError(
                 f"Invalid item data for {category_name}"
             )
@@ -317,7 +367,8 @@ def get_category_items(category):
         if item.get("type") == "menuItem"
     ]
 
-    if len(all_items) != expected:
+    if expected is not None and len(all_items) != expected:
+
         print(
             f"WARNING: {category_name}: "
             f"expected {expected}, "
@@ -328,37 +379,50 @@ def get_category_items(category):
 
 
 # ==========================================
-# MAIN
+# BUILD MENU FOR ONE MERCHANT
 # ==========================================
 
-def main():
+def scrape_merchant(merchant):
 
-    print("=" * 50)
-    print("LIGHTSPEED MENU SYNCHRONIZATION")
-    print("=" * 50)
+    merchant_name = merchant["name"]
+    merchant_code = merchant["code"]
+    output_file = merchant["output"]
 
-    initialize_session()
+    print("\n" + "=" * 60)
+    print(f"SCRAPING: {merchant_name}")
+    print(f"MERCHANT CODE: {merchant_code}")
+    print(f"OUTPUT: {output_file}")
+    print("=" * 60)
 
-    categories = get_categories()
+    session = create_session(merchant_code)
 
-    menu = {
-        "restaurant": "Restaurant Da Gabriële",
-        "currency": "EUR",
-        "language": "nl",
-        "last_updated": datetime.now(
-            timezone.utc
-        ).isoformat(),
-        "categories": []
-    }
+    try:
 
-    total_items = 0
-    failed_categories = []
+        initialize_session(
+            session,
+            merchant_code
+        )
 
-    for category in categories:
+        categories = get_categories(session)
 
-        try:
+        menu = {
+            "restaurant": RESTAURANT_NAME,
+            "currency": "EUR",
+            "language": "nl",
+            "last_updated": datetime.now(
+                timezone.utc
+            ).isoformat(),
+            "categories": []
+        }
 
-            items = get_category_items(category)
+        total_items = 0
+
+        for category in categories:
+
+            items = get_category_items(
+                session,
+                category
+            )
 
             converted_category = {
                 "id": category["id"],
@@ -372,54 +436,191 @@ def main():
 
             total_items += len(items)
 
+        if not categories:
+
+            raise RuntimeError(
+                "No categories returned by Lightspeed."
+            )
+
+        return menu, total_items
+
+    finally:
+
+        session.close()
+
+
+# ==========================================
+# SAFE JSON OUTPUT
+# ==========================================
+
+def save_json(menu, output_file):
+
+    directory = os.path.dirname(
+        os.path.abspath(output_file)
+    )
+
+    temp_path = None
+
+    try:
+
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=directory,
+            suffix=".tmp",
+            delete=False
+        ) as file:
+
+            temp_path = file.name
+
+            json.dump(
+                menu,
+                file,
+                ensure_ascii=False,
+                indent=2
+            )
+
+        # Replace the old JSON only after
+        # the new JSON has been written successfully.
+
+        os.replace(
+            temp_path,
+            output_file
+        )
+
+    finally:
+
+        if temp_path and os.path.exists(temp_path):
+
+            os.remove(temp_path)
+
+
+# ==========================================
+# MAIN
+# ==========================================
+
+def main():
+
+    print("=" * 60)
+    print("LIGHTSPEED MULTI-MERCHANT SYNCHRONIZATION")
+    print("=" * 60)
+
+    successful = []
+    failed = []
+
+    for merchant in MERCHANTS:
+
+        try:
+
+            menu, total_items = scrape_merchant(
+                merchant
+            )
+
+            save_json(
+                menu,
+                merchant["output"]
+            )
+
+            successful.append({
+                "name": merchant["name"],
+                "output": merchant["output"],
+                "categories": len(menu["categories"]),
+                "items": total_items
+            })
+
+            print(
+                f"\nSUCCESS: {merchant['name']}"
+            )
+
+            print(
+                f"Saved: {merchant['output']}"
+            )
+
+            print(
+                f"Categories: {len(menu['categories'])}"
+            )
+
+            print(
+                f"Items: {total_items}"
+            )
+
         except Exception as error:
 
             print(
-                f"ERROR in category "
-                f"{category.get('name')}: {error}"
+                f"\nERROR: {merchant['name']}: {error}"
             )
 
-            failed_categories.append(
-                category.get("name")
-            )
+            failed.append({
+                "name": merchant["name"],
+                "error": str(error)
+            })
 
-    # Do not overwrite the existing menu
-    # when one or more categories failed.
-    if failed_categories:
-        print("\nWARNING: Synchronization incomplete.")
-        print("Failed categories:", failed_categories)
-        sys.exit(1)
+    # ======================================
+    # FINAL RESULTS
+    # ======================================
 
-    with open(
-        OUTPUT_FILE,
-        "w",
-        encoding="utf-8"
-    ) as file:
+    print("\n" + "=" * 60)
+    print("SYNCHRONIZATION RESULTS")
+    print("=" * 60)
 
-        json.dump(
-            menu,
-            file,
-            ensure_ascii=False,
-            indent=2
+    print("\nSuccessful:")
+
+    for result in successful:
+
+        print(
+            f"  {result['name']}: "
+            f"{result['items']} items -> "
+            f"{result['output']}"
         )
 
-    print("\n" + "=" * 50)
-    print("SYNCHRONIZATION RESULTS")
-    print("=" * 50)
+    print("\nFailed:")
 
-    print("Categories:", len(categories))
-    print("Total items:", total_items)
-    print("Output:", OUTPUT_FILE)
+    if failed:
 
-    print("\nSynchronization completed!")
+        for result in failed:
+
+            print(
+                f"  {result['name']}: "
+                f"{result['error']}"
+            )
+
+    else:
+
+        print("  None")
+
+    print("\n" + "=" * 60)
+
+    print(
+        f"Successful merchants: {len(successful)}/4"
+    )
+
+    print(
+        f"Failed merchants: {len(failed)}/4"
+    )
+
+    print("=" * 60)
+
+    if failed:
+
+        print(
+            "\nWARNING: Synchronization incomplete."
+        )
+
+        sys.exit(1)
+
+    print(
+        "\nAll four menus synchronized successfully!"
+    )
 
 
 if __name__ == "__main__":
 
     try:
+
         main()
 
     except Exception as error:
 
         print("\nFATAL ERROR:", error)
+
         sys.exit(1)
