@@ -1,0 +1,28 @@
+
+name: Test Lightspeed Menu Sync
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-menu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run menu scraper
+        run: python scraper.py
+
+      - name: Show downloaded menu
+        run: |
+          python -c "import json; d=json.load(open('data/menu.json')); print('Categories:', len(d['categories'])); print('Items:', sum(len(c['items']) for c in d['categories']))"
