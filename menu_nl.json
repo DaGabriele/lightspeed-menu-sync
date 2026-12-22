@@ -2,11 +2,11 @@
   "restaurant": "Restaurant Da Gabriële",
   "currency": "EUR",
   "language": "nl",
-  "last_updated": "2026-12-22T14:32:44.655002+00:00",
+  "last_updated": "2026-12-22T14:57:13.701974+00:00",
   "categories": [
     {
       "id": 1149118500048953,
-      "name": "Voorgerechten 🍲",
+      "name": "Voorgerechten",
       "items": [
         {
           "sku": "VG7",
@@ -191,26 +191,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "815",
-          "name": "Antipasti - La Dolce Vita - 2 personen",
-          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruschetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
-          "price": 50.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "816",
-          "name": "Antipasti - La Dolce Vita - 4 personen",
-          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruscetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
-          "price": 100.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "698",
           "name": "Cozze al Vino Bianco",
           "description": "Mosselen op Italiaanse wijze bereid in witte wijn",
@@ -239,7 +219,7 @@
     },
     {
       "id": 1149118500048955,
-      "name": "Vis hoofd 🐟",
+      "name": "Vis hoofd",
       "items": [
         {
           "sku": "VH5",
@@ -318,7 +298,7 @@
     },
     {
       "id": 1149118500048956,
-      "name": "Vlees hoofd 🥩",
+      "name": "Vlees hoofd",
       "items": [
         {
           "sku": "VLH3",
@@ -404,7 +384,7 @@
     },
     {
       "id": 1149118500048957,
-      "name": "Pasta 🍝",
+      "name": "Pasta",
       "items": [
         {
           "sku": "PS1",
@@ -529,7 +509,7 @@
     },
     {
       "id": 1149118500048959,
-      "name": "Pizze 🍕",
+      "name": "Pizze",
       "items": [
         {
           "sku": "PZ1",
@@ -719,135 +699,6 @@
           ],
           "unknown_allergens": [],
           "contains_alcohol": null,
-          "alcohol_percentage": null
-        }
-      ]
-    },
-    {
-      "id": 1149118500048978,
-      "name": "Desserts 🍨",
-      "items": [
-        {
-          "sku": "DS10",
-          "name": "Formaggi",
-          "description": "4 Italiaanse kazen - Noten - Crackers",
-          "price": 13.5,
-          "allergens": [
-            "milk",
-            "walnuts",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS7",
-          "name": "Gelato Bambino",
-          "description": "",
-          "price": 8.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS1",
-          "name": "Grand Dessert - 5 -",
-          "description": "",
-          "price": 17.5,
-          "allergens": [
-            "nuts",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS2",
-          "name": "Happy Raw Cakes",
-          "description": "Veganistische, lactose- en glutenvrije cake met Tiramisu smaak",
-          "price": 9.0,
-          "allergens": [
-            "nuts"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS9",
-          "name": "Scroppino",
-          "description": "Fris drankje op basis van prosecco - wodka - citroen-ijs",
-          "price": 9.5,
-          "allergens": [
-            "milk"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 10
-        },
-        {
-          "sku": "DS5",
-          "name": "Tartufo Classico Nero",
-          "description": "Truffel van chocolade en vanille-ijs met vanille-saus",
-          "price": 11.0,
-          "allergens": [
-            "eggs",
-            "nuts",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "DS6",
-          "name": "Tiramisu della Casa",
-          "description": "huisgemaakte authentieke tiramisu",
-          "price": 11.5,
-          "allergens": [
-            "eggs",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        },
-        {
-          "sku": "794",
-          "name": "Dolce della Casa",
-          "description": "Mousse van peer en kaneel - kaneel roomijs",
-          "price": 11.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "795",
-          "name": "Cannoli",
-          "description": "zoete cannoli gevuld met ricotta en pistache",
-          "price": 11.5,
-          "allergens": [
-            "pistachios",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
           "alcohol_percentage": null
         }
       ]

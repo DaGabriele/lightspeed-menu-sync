@@ -1,0 +1,137 @@
+{
+  "restaurant": "Restaurant Da Gabriële",
+  "currency": "EUR",
+  "language": "nl",
+  "last_updated": "2026-12-22T14:57:17.450077+00:00",
+  "categories": [
+    {
+      "id": 1149118500050420,
+      "name": "Desserts",
+      "items": [
+        {
+          "sku": "DS10",
+          "name": "Formaggi",
+          "description": "4 Italiaanse kazen - Noten - Crackers",
+          "price": 13.5,
+          "allergens": [
+            "milk",
+            "walnuts",
+            "cereals",
+            "soybeans"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DS7",
+          "name": "Gelato Bambino",
+          "description": "",
+          "price": 8.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DS1",
+          "name": "Grand Dessert - 5 -",
+          "description": "",
+          "price": 17.5,
+          "allergens": [
+            "nuts",
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": null,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DS2",
+          "name": "Happy Raw Cakes",
+          "description": "Veganistische, lactose- en glutenvrije cake met Tiramisu smaak",
+          "price": 9.0,
+          "allergens": [
+            "nuts"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DS9",
+          "name": "Scroppino",
+          "description": "Fris drankje op basis van prosecco - wodka - citroen-ijs",
+          "price": 9.5,
+          "allergens": [
+            "milk"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 10
+        },
+        {
+          "sku": "DS5",
+          "name": "Tartufo Classico Nero",
+          "description": "Truffel van chocolade en vanille-ijs met vanille-saus",
+          "price": 11.0,
+          "allergens": [
+            "eggs",
+            "nuts",
+            "milk",
+            "cereals",
+            "soybeans"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "DS6",
+          "name": "Tiramisu della Casa",
+          "description": "huisgemaakte authentieke tiramisu",
+          "price": 11.5,
+          "allergens": [
+            "eggs",
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
+        },
+        {
+          "sku": "794",
+          "name": "Dolce della Casa",
+          "description": "Mousse van peer en kaneel - kaneel roomijs",
+          "price": 11.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "795",
+          "name": "Cannoli",
+          "description": "zoete cannoli gevuld met ricotta en pistache",
+          "price": 11.5,
+          "allergens": [
+            "pistachios",
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        }
+      ]
+    }
+  ]
+}
