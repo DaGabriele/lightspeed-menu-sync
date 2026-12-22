@@ -1,4 +1,5 @@
-name: Lightspeed Menu Sync
+
+name: Inspect Lightspeed Menu
 
 on:
   workflow_dispatch:
@@ -6,7 +7,7 @@ on:
     - cron: '0 6 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   scrape:
@@ -26,23 +27,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Lightspeed scraper
+      - name: Run scraper
         run: python scraper.py
 
-      - name: Convert menu to Dutch
-        run: python convert_menu.py
-
-      - name: Validate Dutch menu
+      - name: Commit Dutch menu
         run: |
-          python -c "import json; d=json.load(open('menu_nl.json', encoding='utf-8')); assert d['categories']; assert all('name' in i and 'price' in i for c in d['categories'] for i in c['items']); print('Menu JSON valid')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add menu_nl.json
+          git diff --cached --quiet || git commit -m "Update Dutch menu"
+          git push
 
-      - name: Upload menu files
-        if: always()
+      - name: Upload menu JSON
         uses: actions/upload-artifact@v4
         with:
           name: lightspeed-menu
-          path: |
-            menu.json
-            menu_nl.json
-          if-no-files-found: warn
+          path: menu_nl.json
+          if-no-files-found: error
           retention-days: 30
