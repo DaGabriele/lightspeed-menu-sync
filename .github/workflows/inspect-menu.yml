@@ -26,6 +26,9 @@ jobs:
       - name: Run scraper
         run: python scraper.py
 
+      - name: Convert menu to Dutch
+        run: python convert_menu.py
+      
       - name: Upload menu JSON
         if: always()
         uses: actions/upload-artifact@v4
