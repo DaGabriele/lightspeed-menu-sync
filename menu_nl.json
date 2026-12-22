@@ -2,78 +2,26 @@
   "restaurant": "Restaurant Da Gabriële",
   "currency": "EUR",
   "language": "nl",
-  "last_updated": "2026-12-22T14:19:22.985920+00:00",
+  "last_updated": "2026-12-22T14:32:44.655002+00:00",
   "categories": [
     {
-      "id": 1149118500046783,
-      "name": "Voorgerechten",
+      "id": 1149118500048953,
+      "name": "Voorgerechten 🍲",
       "items": [
         {
-          "sku": "PB",
-          "name": "Pane da Gabriele",
-          "description": "Huisgemaakt brood van Da Gabriele, kruidenboter, truffelmayonaise",
-          "price": 6.75,
+          "sku": "VG7",
+          "name": "Antipasti della Casa (per persoon)",
+          "description": "Selectie van vijftal Italiaanse voorgerechten. Let op: minimaal voor 2 personen bestellen!",
+          "price": 22.0,
           "allergens": [
             "eggs",
             "mustard",
+            "crustaceans",
+            "nuts",
             "milk",
             "cereals",
             "soybeans"
           ],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "447",
-          "name": "Pane - glutenvrij",
-          "description": "Glutenvrij, huisgemaakt brood van Da Gabriele, kruidenboter, truffelmayonaise",
-          "price": 6.75,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "815",
-          "name": "Antipasti - La Dolce Vita - 2 personen",
-          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruschetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
-          "price": 50.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "816",
-          "name": "Antipasti - La Dolce Vita - 4 personen",
-          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruscetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
-          "price": 100.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VG6",
-          "name": "Barbabietola",
-          "description": "Dungesneden rode biet - feta kaas - frisee sla - hazelnoot",
-          "price": 12.0,
-          "allergens": [
-            "hazelnuts",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "799",
-          "name": "prosciutto e melone",
-          "description": "gele meloen - parmaham - balsamico",
-          "price": 16.5,
-          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
@@ -86,21 +34,6 @@
           "allergens": [
             "cereals",
             "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VG3",
-          "name": "Vitello Tonnato",
-          "description": "Gebraden kalfsfricandeau dungesneden - Tonijnmayonaise - Kappertjes",
-          "price": 17.5,
-          "allergens": [
-            "eggs",
-            "mustard",
-            "fish",
-            "milk"
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
@@ -136,38 +69,28 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "824",
-          "name": "Carpaccio Tartufo Eendenlever",
-          "description": "Carpaccio - Truffelmayonaise - Eendenlever - Parmezaan - Rucola",
-          "price": 23.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VG8",
-          "name": "Zuppa di Zucca",
-          "description": "Italiaanse Pompoemsoep – crostini Taleggio kaas",
-          "price": 8.75,
+          "sku": "VG6",
+          "name": "Barbabietola",
+          "description": "Dungesneden rode biet - feta kaas - frisee sla - hazelnoot",
+          "price": 12.0,
           "allergens": [
+            "hazelnuts",
             "milk",
-            "cereals",
-            "soybeans"
+            "cereals"
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "VG10",
-          "name": "Scampi Grigliati",
-          "description": "Drie, grote gegrilde garnalen - ongepeld – knoflookmayonaise",
+          "sku": "VG3",
+          "name": "Vitello Tonnato",
+          "description": "Gebraden kalfsfricandeau dungesneden - Tonijnmayonaise - Kappertjes",
           "price": 17.5,
           "allergens": [
             "eggs",
             "mustard",
-            "crustaceans",
+            "fish",
             "milk"
           ],
           "unknown_allergens": [],
@@ -191,6 +114,103 @@
           "alcohol_percentage": null
         },
         {
+          "sku": "VG10",
+          "name": "Scampi Grigliati",
+          "description": "Drie, grote gegrilde garnalen - ongepeld – knoflookmayonaise",
+          "price": 17.5,
+          "allergens": [
+            "eggs",
+            "mustard",
+            "crustaceans",
+            "milk"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "439",
+          "name": "Kleine Pizza Focaccia",
+          "description": "",
+          "price": 10.0,
+          "allergens": [
+            "mustard",
+            "nuts",
+            "milk",
+            "cereals",
+            "soybeans"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "PB",
+          "name": "Pane da Gabriele",
+          "description": "Huisgemaakt brood van Da Gabriele, kruidenboter, truffelmayonaise",
+          "price": 6.75,
+          "allergens": [
+            "eggs",
+            "mustard",
+            "milk",
+            "cereals",
+            "soybeans"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": null,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "757",
+          "name": "Salmone alla Tartara",
+          "description": "",
+          "price": 15.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": null,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "788",
+          "name": "Mozzarella di Bufalo con Pomodori",
+          "description": "Buffel mozzarella, pomodori tomaat en verse basilicum",
+          "price": 16.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "789",
+          "name": "Mozzarella di Bufalo con Pomodori di Prosiutto",
+          "description": "Buffel mozzarella - pomodori tomaat - verse basilicum - parmaham",
+          "price": 20.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "815",
+          "name": "Antipasti - La Dolce Vita - 2 personen",
+          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruschetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
+          "price": 50.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "816",
+          "name": "Antipasti - La Dolce Vita - 4 personen",
+          "description": "La dolce vita… ook op het water! Geniet van de smaak van Italië, waar u ook bent. Onze luxe Antipasti Box is met zorg samengesteld en perfect voor een gezellige middag of avond op de boot, thuis of tijdens een picknick. Vers bereid, stijlvol verpakt en inclusief een heerlijke Italiaanse rosé. Inhoud van de Antipasti Box 🥩 Carpaccio Classico Dun gesneden ossenhaas met basilicumpesto, Parmezaan en rucola. 🥩 Vitello Tonnato Gebraden kalfsfricandeau met huisgemaakte tonijnmayonaise en kappertjes. 🍅 Bruscetta con Pomodori Gegrild huisgemaakt brood met tomaat, knoflook, verse basilicum en oregano. 🧀 Burrata Romige buffelmozzarella met verse basilicum. 🦑 Calamari Fritti Krokant gefrituurde inktvisjes met knoflookmayonaise. 🥖 Daarnaast inbegrepen * Vers Italiaans brood * Truffelmayonaise * Huisgemaakte kruidenboter * Gemarineerde olijven 🍷 Inclusief Italiaanse Rosé: Bolla Bardolino Rosé Een elegante zalmroze rosé met aroma’s van bosvruchten, frambozen en aardbei. Heerlijk fris, fruitig en perfect in balans met verfijnde frisse zuren. De ideale begeleider van onze Italiaanse antipasti.",
+          "price": 100.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
           "sku": "698",
           "name": "Cozze al Vino Bianco",
           "description": "Mosselen op Italiaanse wijze bereid in witte wijn",
@@ -204,18 +224,206 @@
           "unknown_allergens": [],
           "contains_alcohol": true,
           "alcohol_percentage": 0.5
+        },
+        {
+          "sku": "824",
+          "name": "Carpaccio Tartufo Eendenlever",
+          "description": "Carpaccio - Truffelmayonaise - Eendenlever - Parmezaan - Rucola",
+          "price": 23.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
         }
       ]
     },
     {
-      "id": 1149118500046787,
-      "name": "Pasta",
+      "id": 1149118500048955,
+      "name": "Vis hoofd 🐟",
+      "items": [
+        {
+          "sku": "VH5",
+          "name": "Fritto Misto di Pesce",
+          "description": "Visschotel bestaande uit o.a. sliptongetje - grote scampi - inktvisringen - zalm. Volgens Italiaans receptuur - gefrituurd in olijfolie",
+          "price": 32.5,
+          "allergens": [
+            "eggs",
+            "mustard",
+            "fish",
+            "milk",
+            "molluscs",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "VH2",
+          "name": "Scampi Grigliati",
+          "description": "Vijf grote gegrilde garnalen - ongepeld - knoflookmayonaise",
+          "price": 29.5,
+          "allergens": [
+            "eggs",
+            "mustard",
+            "crustaceans",
+            "milk"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "479",
+          "name": "Scampi Wodka -5-",
+          "description": "",
+          "price": 34.0,
+          "allergens": [
+            "eggs",
+            "mustard",
+            "crustaceans",
+            "milk"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
+        },
+        {
+          "sku": "VH3",
+          "name": "Sogliolette alla Mugnaia",
+          "description": "Sliptongetjes gebakken in roomboter - afgeblust met citroen & witte wijn",
+          "price": 30.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
+        },
+        {
+          "sku": "VH4",
+          "name": "Sogliola alla Mugnaia",
+          "description": "Hele zeetong gebakken in roomboter - afgeblust met citroen & witte wijn",
+          "price": 42.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
+        }
+      ]
+    },
+    {
+      "id": 1149118500048956,
+      "name": "Vlees hoofd 🥩",
+      "items": [
+        {
+          "sku": "VLH3",
+          "name": "Filetto di Manzo Portafoglio",
+          "description": "Gebakken ossenhaas uit Ierland - bospaddenstoelensaus - gesmolten Gorgonzola",
+          "price": 39.0,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "432",
+          "name": "Filetto di Manzo Capriccioso",
+          "description": "Gebakken ossenhaas uit Ierland -saus van paprika–champignons-ham–ui–tomaat-room",
+          "price": 36.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "VLH9",
+          "name": "Saltimbocca di Vitella",
+          "description": "Klassieker: Platgeslagen Kalfsvlees op Parmaham gebakken - salie - witte wijnsaus",
+          "price": 33.0,
+          "allergens": [
+            "celery",
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
+        },
+        {
+          "sku": "VLH5",
+          "name": "Filetto di Cervo",
+          "description": "Gebakken Hertenbiefstuk - Italiaanse Wildsaus -Stoofpeertje - Vossenbessencompote",
+          "price": 34.5,
+          "allergens": [
+            "celery",
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "817",
+          "name": "Carne Capriccioso",
+          "description": "Ossenhaaspuntjes met Paprika capriccioso saus",
+          "price": 32.0,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "VLH1",
+          "name": "Carne di Manzo al Funghi",
+          "description": "Gebakken ossenhaaspuntjes met bospaddenstoelensaus",
+          "price": 32.0,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        }
+      ]
+    },
+    {
+      "id": 1149118500048957,
+      "name": "Pasta 🍝",
       "items": [
         {
           "sku": "PS1",
           "name": "Penne all’Arrabbiata",
           "description": "Penne met Napolitana tomatensaus, rode peper en verse basilicum",
           "price": 17.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "PS5",
+          "name": "Spaghetti Pomodori e Burrata",
+          "description": "Spaghetti met Pomodori tomaat, Italiaanse kaas gemaakt van Mozzarella en room, en verse basilicum",
+          "price": 22.0,
           "allergens": [
             "milk",
             "cereals"
@@ -252,19 +460,6 @@
           "alcohol_percentage": 0.5
         },
         {
-          "sku": "PS5",
-          "name": "Spaghetti Pomodori e Burrata",
-          "description": "Spaghetti met Pomodori tomaat, Italiaanse kaas gemaakt van Mozzarella en room, en verse basilicum",
-          "price": 22.0,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "PS6",
           "name": "Raviolini",
           "description": "Grote Ravioli’s gevuld met ricotta en spinazie in Salie-botersaus",
@@ -281,28 +476,28 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "PS7",
-          "name": "Risotto di Antonio",
-          "description": "Risotto van de Chef -Eekhoorntjesbrood",
-          "price": 24.0,
+          "sku": "666",
+          "name": "Spaghetti Carbonara",
+          "description": "",
+          "price": 19.0,
           "allergens": [
-            "milk"
+            "eggs",
+            "milk",
+            "cereals"
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "793",
-          "name": "Risotto di Antonio Truffel",
-          "description": "Risotto van de Chef – eekhoorntjesbrood - truffel",
-          "price": 31.5,
-          "allergens": [
-            "milk"
-          ],
+          "sku": "754",
+          "name": "Rigatoni Alla Norma",
+          "description": "Rigatoni met tomaten saus, ricotta en aubergine",
+          "price": 20.25,
+          "allergens": [],
           "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
+          "contains_alcohol": true,
+          "alcohol_percentage": 0.5
         },
         {
           "sku": "818",
@@ -329,71 +524,12 @@
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
-        },
-        {
-          "sku": "472",
-          "name": "Kinder Penne Naturel",
-          "description": "",
-          "price": 8.0,
-          "allergens": [
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "473",
-          "name": "Kinder Spaghetti Naturel",
-          "description": "",
-          "price": 8.0,
-          "allergens": [
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "475",
-          "name": "Kinder Penne Napoli",
-          "description": "Penne met een klassiek Italiaanse vegetarische tomatensaus",
-          "price": 10.0,
-          "allergens": [
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "474",
-          "name": "Kinder Spaghetti Napoli",
-          "description": "Spaghetti met een klassiek Italiaans vegetarische tomatensaus",
-          "price": 10.0,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "OK1",
-          "name": "Glutenvrij pasta",
-          "description": "Bestel dit product om een pasta met glutenvrij pasta te bestellen. Graag bij opmerkingen achterlaten welke pasta het betreft! De glutenvrije pasta is ook lactosevrij en veganistisch.",
-          "price": 3.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
         }
       ]
     },
     {
-      "id": 1149118500046788,
-      "name": "Pizze",
+      "id": 1149118500048959,
+      "name": "Pizze 🍕",
       "items": [
         {
           "sku": "PZ1",
@@ -466,21 +602,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "700",
-          "name": "Pizza Sgombro Affumicato",
-          "description": "gerookte makreel - mozzarella - zure room - rode ui",
-          "price": 19.0,
-          "allergens": [
-            "fish",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "PZ8",
           "name": "Pizza Prosciutto e Mozzarella",
           "description": "mozzarella kaas - parmaham – pesto – verse Pomodori tomaat – basilicum",
@@ -542,18 +663,20 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "PZ3",
-          "name": "Pizza della Casa",
-          "description": "Pizza met eekhoorntjesbrood",
-          "price": 19.5,
+          "sku": "PZ13",
+          "name": "Pizza Focaccia met pesto",
+          "description": "",
+          "price": 14.5,
           "allergens": [
+            "mustard",
+            "nuts",
             "milk",
             "cereals",
             "soybeans"
           ],
           "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 1
+          "contains_alcohol": null,
+          "alcohol_percentage": null
         },
         {
           "sku": "665",
@@ -570,11 +693,12 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "434",
-          "name": "Kinder Pizza Margherita",
-          "description": "",
-          "price": 10.0,
+          "sku": "700",
+          "name": "Pizza Sgombro Affumicato",
+          "description": "gerookte makreel - mozzarella - zure room - rode ui",
+          "price": 19.0,
           "allergens": [
+            "fish",
             "milk",
             "cereals",
             "soybeans"
@@ -584,69 +708,15 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "435",
-          "name": "Kinder Pizza Salami",
+          "sku": "667",
+          "name": "Pizza Tartufo bianco de Luxe",
           "description": "",
-          "price": 10.0,
+          "price": 20.25,
           "allergens": [
             "milk",
             "cereals",
             "soybeans"
           ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "437",
-          "name": "Kinder Pizza Ham",
-          "description": "",
-          "price": 10.0,
-          "allergens": [
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "438",
-          "name": "Kinder Pizza Ham Salami",
-          "description": "",
-          "price": 10.0,
-          "allergens": [
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "439",
-          "name": "Kleine Pizza Focaccia",
-          "description": "",
-          "price": 10.0,
-          "allergens": [
-            "mustard",
-            "nuts",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "OK2",
-          "name": "Glutenvrij pizzabodem",
-          "description": "Bestel dit product om een glutenvrij pizza bodem voor de pizza te gebruiken. Gelieve bij de opmerking te vermelden welke pizza het betreft. De glutenvrije pizzabodem is ook lactosevrij en veganistisch.",
-          "price": 3.0,
-          "allergens": [],
           "unknown_allergens": [],
           "contains_alcohol": null,
           "alcohol_percentage": null
@@ -654,258 +724,51 @@
       ]
     },
     {
-      "id": 1149118500046786,
-      "name": "Vlees ",
+      "id": 1149118500048978,
+      "name": "Desserts 🍨",
       "items": [
         {
-          "sku": "VLH5",
-          "name": "Filetto di Cervo",
-          "description": "Gebakken Hertenbiefstuk - Italiaanse Wildsaus -Stoofpeertje - Vossenbessencompote",
-          "price": 34.5,
-          "allergens": [
-            "celery",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VLH1",
-          "name": "Carne di Manzo al Funghi",
-          "description": "Gebakken ossenhaaspuntjes met bospaddenstoelensaus",
-          "price": 32.0,
+          "sku": "DS10",
+          "name": "Formaggi",
+          "description": "4 Italiaanse kazen - Noten - Crackers",
+          "price": 13.5,
           "allergens": [
             "milk",
-            "cereals"
+            "walnuts",
+            "cereals",
+            "soybeans"
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "817",
-          "name": "Carne Capriccioso",
-          "description": "Ossenhaaspuntjes met Paprika capriccioso saus",
-          "price": 32.0,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VLH3",
-          "name": "Filetto di Manzo Portafoglio",
-          "description": "Gebakken ossenhaas uit Ierland - bospaddenstoelensaus - gesmolten Gorgonzola",
-          "price": 39.0,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "432",
-          "name": "Filetto di Manzo Capriccioso",
-          "description": "Gebakken ossenhaas uit Ierland -saus van paprika–champignons-ham–ui–tomaat-room",
-          "price": 36.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VLH10",
-          "name": "Tagliata di Manzo",
-          "description": "Gegrilde entrecôte van Iers rund getrancheerd - grove Parmezaan - rucola - Balsamico stroop.",
-          "price": 34.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VLH9",
-          "name": "Saltimbocca di Vitella",
-          "description": "Klassieker: Platgeslagen Kalfsvlees op Parmaham gebakken - salie - witte wijnsaus",
-          "price": 33.0,
-          "allergens": [
-            "celery",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        }
-      ]
-    },
-    {
-      "id": 1149118500046785,
-      "name": "Vis / overige",
-      "items": [
-        {
-          "sku": "755",
-          "name": "Pesce di Giorno",
-          "description": "kabeljauw - pizzaiola - tomaat - kappertjes - oregano",
-          "price": 29.0,
-          "allergens": [
-            "fish",
-            "milk"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VH2",
-          "name": "Scampi Grigliati",
-          "description": "Vijf grote gegrilde garnalen - ongepeld - knoflookmayonaise",
-          "price": 29.5,
-          "allergens": [
-            "eggs",
-            "mustard",
-            "crustaceans",
-            "milk"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "VH3",
-          "name": "Sogliolette alla Mugnaia",
-          "description": "Sliptongetjes gebakken in roomboter - afgeblust met citroen & witte wijn",
-          "price": 30.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        },
-        {
-          "sku": "VH4",
-          "name": "Sogliola alla Mugnaia",
-          "description": "Hele zeetong gebakken in roomboter - afgeblust met citroen & witte wijn",
-          "price": 42.5,
-          "allergens": [
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        },
-        {
-          "sku": "VH5",
-          "name": "Fritto Misto di Pesce",
-          "description": "Visschotel bestaande uit o.a. sliptongetje - grote scampi - inktvisringen - zalm. Volgens Italiaans receptuur - gefrituurd in olijfolie",
-          "price": 32.5,
-          "allergens": [
-            "eggs",
-            "mustard",
-            "fish",
-            "milk",
-            "molluscs",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        }
-      ]
-    },
-    {
-      "id": 1149118500046790,
-      "name": "Bijgerechten / extra's",
-      "items": [
-        {
-          "sku": "BG5",
-          "name": "Insalata Mista - klein",
-          "description": "Kleine salade: Salade - tomaat - ui - komkommer",
-          "price": 7.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "BG6",
-          "name": "Insalata Mista - groot",
-          "description": "Grote salade: Salade - tomaat - ui - komkommer",
-          "price": 9.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "BG8",
-          "name": "Patatine Fritte",
-          "description": "Gebakken Patat",
-          "price": 6.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "662",
-          "name": "Patatine Fritte al Parmeggiano",
-          "description": "Gebakken patat met Parmezaan",
-          "price": 6.5,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "BG9",
-          "name": "Bakje pesto",
+          "sku": "DS7",
+          "name": "Gelato Bambino",
           "description": "",
-          "price": 2.5,
-          "allergens": [],
+          "price": 8.5,
+          "allergens": [
+            "milk",
+            "cereals"
+          ],
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
         },
         {
-          "sku": "BG11",
-          "name": "Bakje mayonaise",
+          "sku": "DS1",
+          "name": "Grand Dessert - 5 -",
           "description": "",
-          "price": 1.5,
-          "allergens": [],
+          "price": 17.5,
+          "allergens": [
+            "nuts",
+            "milk",
+            "cereals"
+          ],
           "unknown_allergens": [],
-          "contains_alcohol": false,
+          "contains_alcohol": null,
           "alcohol_percentage": null
         },
-        {
-          "sku": "BG13",
-          "name": "Bakje truffelmayo",
-          "description": "",
-          "price": 2.5,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        }
-      ]
-    },
-    {
-      "id": 1149118500046789,
-      "name": "Desserts",
-      "items": [
         {
           "sku": "DS2",
           "name": "Happy Raw Cakes",
@@ -919,31 +782,16 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "794",
-          "name": "Dolce della Casa",
-          "description": "Mousse van peer en kaneel - kaneel roomijs",
-          "price": 11.5,
+          "sku": "DS9",
+          "name": "Scroppino",
+          "description": "Fris drankje op basis van prosecco - wodka - citroen-ijs",
+          "price": 9.5,
           "allergens": [
-            "milk",
-            "cereals"
+            "milk"
           ],
           "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "795",
-          "name": "Cannoli",
-          "description": "zoete cannoli gevuld met ricotta en pistache",
-          "price": 11.5,
-          "allergens": [
-            "pistachios",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
+          "contains_alcohol": true,
+          "alcohol_percentage": 10
         },
         {
           "sku": "DS5",
@@ -976,15 +824,27 @@
           "alcohol_percentage": 0.5
         },
         {
-          "sku": "DS10",
-          "name": "Formaggi",
-          "description": "4 Italiaanse kazen - Noten - Crackers",
-          "price": 13.5,
+          "sku": "794",
+          "name": "Dolce della Casa",
+          "description": "Mousse van peer en kaneel - kaneel roomijs",
+          "price": 11.5,
           "allergens": [
             "milk",
-            "walnuts",
-            "cereals",
-            "soybeans"
+            "cereals"
+          ],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
+          "sku": "795",
+          "name": "Cannoli",
+          "description": "zoete cannoli gevuld met ricotta en pistache",
+          "price": 11.5,
+          "allergens": [
+            "pistachios",
+            "milk",
+            "cereals"
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
