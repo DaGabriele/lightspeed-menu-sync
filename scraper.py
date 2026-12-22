@@ -14,7 +14,7 @@ from html import unescape
 # ==========================================
 
 MERCHANT_CODE = os.getenv(
-    "LIGHTSPEED_MERCHANT_CODE", "FZGOMZJW"
+    "LIGHTSPEED_MERCHANT_CODE", "FNBVHVLC"
 )
 
 LOCATION_CODE = os.getenv(
