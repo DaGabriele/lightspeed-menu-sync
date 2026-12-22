@@ -3,7 +3,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-INPUT_FILE = "menu_raw.json"
+INPUT_FILE = "menu_nl.json"
 OUTPUT_FILE = "menu.json"
 
 def convert_menu():
