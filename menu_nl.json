@@ -2,7 +2,7 @@
   "restaurant": "Restaurant Da Gabriële",
   "currency": "EUR",
   "language": "nl",
-  "last_updated": "2026-12-22T16:00:46.724481+00:00",
+  "last_updated": "2026-12-23T06:47:13.231208+00:00",
   "categories": [
     {
       "id": 1149118500048953,
@@ -69,6 +69,16 @@
           "alcohol_percentage": null
         },
         {
+          "sku": "824",
+          "name": "Carpaccio Tartufo Eendenlever",
+          "description": "Carpaccio - Truffelmayonaise - Eendenlever - Parmezaan - Rucola",
+          "price": 23.0,
+          "allergens": [],
+          "unknown_allergens": [],
+          "contains_alcohol": false,
+          "alcohol_percentage": null
+        },
+        {
           "sku": "VG6",
           "name": "Barbabietola",
           "description": "Dungesneden rode biet - feta kaas - frisee sla - hazelnoot",
@@ -129,22 +139,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "439",
-          "name": "Kleine Pizza Focaccia",
-          "description": "",
-          "price": 10.0,
-          "allergens": [
-            "mustard",
-            "nuts",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "PB",
           "name": "Pane da Gabriele",
           "description": "Huisgemaakt brood van Da Gabriele, kruidenboter, truffelmayonaise",
@@ -161,36 +155,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "757",
-          "name": "Salmone alla Tartara",
-          "description": "",
-          "price": 15.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "788",
-          "name": "Mozzarella di Bufalo con Pomodori",
-          "description": "Buffel mozzarella, pomodori tomaat en verse basilicum",
-          "price": 16.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "789",
-          "name": "Mozzarella di Bufalo con Pomodori di Prosiutto",
-          "description": "Buffel mozzarella - pomodori tomaat - verse basilicum - parmaham",
-          "price": 20.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "698",
           "name": "Cozze al Vino Bianco",
           "description": "Mosselen op Italiaanse wijze bereid in witte wijn",
@@ -204,16 +168,6 @@
           "unknown_allergens": [],
           "contains_alcohol": true,
           "alcohol_percentage": 0.5
-        },
-        {
-          "sku": "824",
-          "name": "Carpaccio Tartufo Eendenlever",
-          "description": "Carpaccio - Truffelmayonaise - Eendenlever - Parmezaan - Rucola",
-          "price": 23.0,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
         }
       ]
     },
@@ -252,21 +206,6 @@
           "unknown_allergens": [],
           "contains_alcohol": false,
           "alcohol_percentage": null
-        },
-        {
-          "sku": "479",
-          "name": "Scampi Wodka -5-",
-          "description": "",
-          "price": 34.0,
-          "allergens": [
-            "eggs",
-            "mustard",
-            "crustaceans",
-            "milk"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
         },
         {
           "sku": "VH3",
@@ -456,30 +395,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "666",
-          "name": "Spaghetti Carbonara",
-          "description": "",
-          "price": 19.0,
-          "allergens": [
-            "eggs",
-            "milk",
-            "cereals"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "754",
-          "name": "Rigatoni Alla Norma",
-          "description": "Rigatoni met tomaten saus, ricotta en aubergine",
-          "price": 20.25,
-          "allergens": [],
-          "unknown_allergens": [],
-          "contains_alcohol": true,
-          "alcohol_percentage": 0.5
-        },
-        {
           "sku": "818",
           "name": "Tagliatelle ai Porcini",
           "description": "Tagliatella - Eekhoorntjesbrood",
@@ -643,22 +558,6 @@
           "alcohol_percentage": null
         },
         {
-          "sku": "PZ13",
-          "name": "Pizza Focaccia met pesto",
-          "description": "",
-          "price": 14.5,
-          "allergens": [
-            "mustard",
-            "nuts",
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
-          "alcohol_percentage": null
-        },
-        {
           "sku": "665",
           "name": "Pizza Salami",
           "description": "Tomaat - kaas - oregano - basilicum - salami",
@@ -685,20 +584,6 @@
           ],
           "unknown_allergens": [],
           "contains_alcohol": false,
-          "alcohol_percentage": null
-        },
-        {
-          "sku": "667",
-          "name": "Pizza Tartufo bianco de Luxe",
-          "description": "",
-          "price": 20.25,
-          "allergens": [
-            "milk",
-            "cereals",
-            "soybeans"
-          ],
-          "unknown_allergens": [],
-          "contains_alcohol": null,
           "alcohol_percentage": null
         }
       ]
